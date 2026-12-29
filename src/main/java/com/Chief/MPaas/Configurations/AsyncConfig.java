@@ -20,4 +20,15 @@ public class AsyncConfig {
 
         return executor;
     }
+
+    @Bean
+    public Executor Gitworkers(){
+        ThreadPoolTaskExecutor executor=new ThreadPoolTaskExecutor();
+        executor.setCorePoolSize(2);
+        executor.setMaxPoolSize(4);
+        executor.setQueueCapacity(10);
+        executor.initialize();
+
+        return executor;
+    }
 }

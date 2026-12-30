@@ -1,6 +1,6 @@
 package com.Chief.MPaas.Dtos;
 
-public class RepoInfo {
+public class userInput {
     String userName;
     String repoUrl;
 

@@ -19,14 +19,16 @@ import java.util.concurrent.CompletableFuture;
 public class DockerService {
     DockerClient dockerClient;
     repoRepository repository;
+    NginxService nginxService;
 
-    public DockerService(DockerClient dockerClient,repoRepository repository) {
+    public DockerService(DockerClient dockerClient,repoRepository repository,NginxService nginxService) {
         this.dockerClient = dockerClient;
         this.repository=repository;
+        this.nginxService=nginxService;
     }
 
     @Async("Dockerworkers")
-    public CompletableFuture<String> deployContainer(String location)  {
+    public CompletableFuture<String> deployContainer(String location) throws Exception {
         boolean Error=false;
         String imageId = dockerClient.buildImageCmd()
                 .withDockerfile(new File(location, "Dockerfile"))
@@ -37,11 +39,11 @@ public class DockerService {
 
         CreateContainerResponse containerId =
                 dockerClient.createContainerCmd(imageId)
-                        .withExposedPorts(ExposedPort.tcp(3001))
+                        .withExposedPorts(ExposedPort.tcp(80))
                         .withPortBindings(
                                 new PortBinding(
-                                        Ports.Binding.bindPort(8081),
-                                        ExposedPort.tcp(3001)
+                                        Ports.Binding.bindPort(8083),
+                                        ExposedPort.tcp(80)
                                 )
                         )
                         .exec();
@@ -67,8 +69,7 @@ public class DockerService {
 
         }
 
-
-
+        nginxService.addRoute("Hello",8083);
         return CompletableFuture.completedFuture("Deployed");
     }
 }

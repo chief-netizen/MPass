@@ -18,7 +18,7 @@ public class GitService {
         this.dockerService = dockerService;
     }
 
-    public void cloneRepo(String Url) throws GitAPIException {
+    public void cloneRepo(String Url) throws Exception {
         String[] location=Url.split("/");
 
         System.out.println(location[location.length-1]);

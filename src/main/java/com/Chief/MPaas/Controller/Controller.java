@@ -20,7 +20,7 @@ public class Controller {
 
 
     @PostMapping("/cloneRepo")
-    public void cloneRepo(@RequestBody userInput repoInfo) throws GitAPIException {
+    public void cloneRepo(@RequestBody userInput repoInfo) throws Exception {
         gitService.cloneRepo(repoInfo.getRepoUrl());
     }
 }
